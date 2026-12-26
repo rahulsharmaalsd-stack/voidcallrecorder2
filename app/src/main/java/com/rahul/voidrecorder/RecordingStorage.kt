@@ -32,7 +32,7 @@ object RecordingStorage {
         val safeCat = category.uppercase(Locale.US).replace(Regex("[^A-Z0-9]"), "")
         val safeLabel = label.trim()
             .replace(Regex("[^a-zA-Z0-9 _+-]"), "")
-            .replace(Regex("\s+"), "_")
+            .replace(Regex("\\s+"), "_")
             .take(36)
             .ifBlank { "Recording" }
         return File(getRecordingsDir(context), "${ts}_${safeCat}_${safeLabel}.m4a")

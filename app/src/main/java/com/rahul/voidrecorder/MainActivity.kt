@@ -467,7 +467,7 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton("Save") { _, _ ->
                 val newLabel = input.text.toString().trim()
                     .replace(Regex("[^a-zA-Z0-9 _+-]"), "")
-                    .replace(Regex("\s+"), "_")
+                    .replace(Regex("\\s+"), "_")
                 if (newLabel.isNotBlank()) {
                     val parts = item.file.nameWithoutExtension.split("_")
                     val prefix = if (parts.size >= 3 && parts[0].length == 8 && parts[1].length == 6) {
